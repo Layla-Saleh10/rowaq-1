@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>رِوَاق</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <section id="start-screen" class="screen active intro-screen">
+  <!--
+<video id="intro-video" autoplay muted playsinline>
+  <source src="assets/your.MP4" type="video/mp4">
+</video>
+-->
+
+  <div id="intro-overlay">
+    <h1 id="title" class="intro-hidden">رِوَاق</h1>
+    <p id="subtitle" class="intro-hidden">بوابتك لاكتشاف التراث والثقافة السعودية</p>
+    <button id="start-btn" class="intro-hidden" onclick="goToRegions()">ابدأ الرحلة</button>
+  </div>
+</section>
+  <!-- شاشة الأقاليم -->
+<section id="regions-screen" class="screen map-screen">
+  <div class="map-header">
+    <h2>اختر المنطقة</h2>
+    <p>ابدأ رحلتك مع رِوَاق</p>
+  </div>
+
+ <div class="saudi-map-shape">
+  <div class="najran-dot" onclick="enterExperience()">
+    <span class="najran-tooltip">نجران</span>
+  </div>
+</div>
+</section>
+
+
+
+<!-- تجربة نجران -->
+<section id="experience-screen" class="screen">
+  <div id="ui-top">
+    <button class="small-btn" onclick="backToRegions()">← رجوع</button>
+  </div>
+
+  <video id="bg-video" playsinline>
+    <source src="assets/najran.mp4" type="video/mp4">
+  </video>
+
+  <a-scene embedded device-orientation-permission-ui="enabled: false">
+    <a-assets>
+      <img id="characterImg" src="assets/character.png" />
+    </a-assets>
+
+    <a-plane
+      color="#7a4b2f"
+      position="0 1.5 -3"
+      width="1.8"
+      height="2.6">
+    </a-plane>
+  </a-scene>
+
+  <div id="subtitle-box" class="hidden-ui">
+    <p id="subtitle-text"></p>
+  </div>
+
+  <div id="controls" class="hidden-ui">
+    <button onclick="showSection('intro')">نبذة</button>
+    <button onclick="showSection('food')">الأكلات</button>
+    <button onclick="showSection('tradition')">التقاليد</button>
+    <button onclick="showSection('landmarks')">المعالم</button>
+    <button onclick="showSouvenir()">خذ تذكارك</button>
+  </div>
+</section>
+
+  <!-- مودال المعلومات -->
+  <div id="info-modal" class="modal hidden">
+    <div class="modal-content">
+      <button class="close-btn" onclick="closeModal()">×</button>
+      <img id="modal-image" src="" alt="" />
+      <h3 id="modal-title"></h3>
+      <p id="modal-description"></p>
+    </div>
+  </div>
+
+  <div id="food-menu-modal" class="modal hidden">
+  <div class="modal-content">
+    <button class="close-btn" onclick="closeFoodMenu()">×</button>
+    <h3>الأكلات الشعبية في نجران</h3>
+    <p>اختر الطبق الذي ترغب في اكتشافه</p>
+
+    <div class="food-grid">
+      <button class="food-card" onclick="openFoodItem('ragsh')">
+        <img src="assets/ragsh.jpg" alt="الرقش" class="food-card-image">
+        <span class="food-title">الرقش</span>
+      </button>
+
+      <button class="food-card" onclick="openFoodItem('bar')">
+        <img src="assets/bar.jpg" alt="البر والسمن" class="food-card-image">
+        <span class="food-title">البر والسمن</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<section id="food-experience-screen" class="screen">
+  <div id="food-ui-top">
+    <button class="small-btn" onclick="closeFoodExperience()">رجوع</button>
+  </div>
+
+  <video id="food-full-video" autoplay muted playsinline>
+    <source id="food-full-video-source" src="" type="video/mp4">
+  </video>
+
+  <div id="food-overlay-content">
+    <h2 id="food-full-title">اسم الطبق</h2>
+  </div>
+</section>
+<section id="landmark-experience-screen" class="screen">
+  <div id="food-ui-top">
+    <button class="small-btn" onclick="closeLandmarkExperience()">رجوع</button>
+  </div>
+
+  <video id="landmark-full-video" autoplay muted playsinline>
+    <source id="landmark-full-video-source" src="" type="video/mp4">
+  </video>
+
+  <div id="food-overlay-content">
+    <h2 id="landmark-full-title">اسم المعلم</h2>
+  </div>
+</section>
+
+<section id="tradition-experience-screen" class="screen">
+  <div id="food-ui-top">
+    <button class="small-btn" onclick="closeTraditionExperience()">رجوع</button>
+  </div>
+
+  <video id="tradition-full-video" autoplay muted playsinline>
+    <source id="tradition-full-video-source" src="" type="video/mp4">
+  </video>
+
+  <div id="food-overlay-content">
+    <h2 id="tradition-full-title">اسم التقليد</h2>
+  </div>
+</section>
+
+
+<div id="landmarks-menu-modal" class="modal hidden">
+  <div class="modal-content">
+    <button class="close-btn" onclick="closeLandmarksMenu()">×</button>
+    <h3>المعالم السياحية في نجران</h3>
+    <p>اختر المعلم الذي ترغب في اكتشافه</p>
+
+    <div class="food-grid">
+      <button class="food-card" onclick="openLandmarkItem('alan')">
+        <img src="assets/alan.jpg" alt="قصر العان" class="food-card-image">
+        <span class="food-title">قصر العان</span>
+      </button>
+
+      <button class="food-card" onclick="openLandmarkItem('ukhdood')">
+        <img src="assets/ukhdood.jpg" alt="الأخدود" class="food-card-image">
+        <span class="food-title">الأخدود</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<div id="tradition-menu-modal" class="modal hidden">
+  <div class="modal-content">
+    <button class="close-btn" onclick="closeTraditionMenu()">×</button>
+    <h3>التقاليد والفلكلور في نجران</h3>
+    <p>اختر ما ترغب في اكتشافه</p>
+
+    <div class="food-grid">
+      <button class="food-card" onclick="openTraditionItem('razfa')">
+        <img src="assets/razfa.jpg" alt="الرزفة" class="food-card-image">
+        <span class="food-title">الرزفة</span>
+      </button>
+
+      <button class="food-card" onclick="openTraditionItem('dress')">
+        <img src="assets/dress.jpg" alt="اللباس التقليدي" class="food-card-image">
+        <span class="food-title">اللباس التقليدي</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+  <!-- مودال التذكار -->
+  <div id="souvenir-modal" class="modal hidden">
+    <div class="modal-content">
+      <button class="close-btn" onclick="closeSouvenir()">×</button>
+      <h3>تذكارك من نجران</h3>
+      <p>شكرًا لزيارتك رِوَاق — نجران</p>
+      <div class="ticket">
+        <h4>تذكرة زيارة ثقافية</h4>
+        <p>الوجهة: نجران</p>
+        <p>التجربة: شاركنا تجربتك</p>
+      </div>
+
+      <textarea id="story-input" placeholder="هل عندك قصة أو تجربة أو معلومة حاب تضيفها؟"></textarea>
+      <button onclick="submitStory()">إرسال للمراجعة</button>
+    </div>
+  </div>
+
+<audio id="audio-player" style="display:none;">  <source src="assets/Introd.mp3.m4a" type="audio/mpeg">
+  متصفحك لا يدعم تشغيل الصوت.
+</audio>
+  <script src="app.js"></script>
+</body>
+</html>
+
